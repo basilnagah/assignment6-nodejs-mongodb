@@ -1,0 +1,380 @@
+{
+  "info": {
+    "_postman_id": "a8052e52-54c0-4ed2-8bcc-55f23aa1e6f8",
+    "name": "mongodb assignment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24457387"
+  },
+  "item": [
+    {
+      "name": "book",
+      "item": [
+        {
+          "name": "add many books",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\r\n    {\r\n    \"title\": \"marvel\",\r\n    \"author\": \"basil\",\r\n    \"year\": 2014,\r\n    \"genres\": [\"AI\",\"prog\"]\r\n},\r\n{\r\n    \"title\": \"DC\",\r\n    \"author\": \",ayser\",\r\n    \"year\": 2014,\r\n    \"genres\": [\"AI\",\"prog\"]\r\n},\r\n{\r\n    \"title\": \"tokyo\",\r\n    \"author\": \",ayser\",\r\n    \"year\": 2014,\r\n    \"genres\": [\"AI\",\"prog\"]\r\n}\r\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/books/insertBooks",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "insertBooks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add one book",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"data analysis\",\r\n    \"author\": \"rana\",\r\n    \"year\": 2014,\r\n    \"genres\": [\"AI\",\"prog\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/books/insertBook",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "insertBook"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update year by title",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"year\": 2019\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/books/updateYear/tokyo",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "updateYear",
+                "tokyo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get book by title",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ziad\",\r\n    \"email\": \"ziad@gmail.com\",\r\n    \"password\": \"ziad@123\"\r\n    // \"role\":\"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/books/title?title=advanced js",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "title"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "advanced js"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get books by range years",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/books/year?from=2017&to=2023",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "year"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2017"
+                },
+                {
+                  "key": "to",
+                  "value": "2023"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get books by genre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ziad\",\r\n    \"email\": \"ziad@gmail.com\",\r\n    \"password\": \"ziad@123\"\r\n    // \"role\":\"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/books/genres/prog",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "genres",
+                "prog"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get books skip limit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/books/skip-limit",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "skip-limit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "find books where year int",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ziad\",\r\n    \"email\": \"ziad@gmail.com\",\r\n    \"password\": \"ziad@123\"\r\n    // \"role\":\"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/books/year-integar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "year-integar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "books no prog or ai",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ziad\",\r\n    \"email\": \"ziad@gmail.com\",\r\n    \"password\": \"ziad@123\"\r\n    // \"role\":\"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/books/exclude-genres",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "exclude-genres"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete books",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ziad\",\r\n    \"email\": \"ziad@gmail.com\",\r\n    \"password\": \"ziad@123\"\r\n    // \"role\":\"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/books/before-year?year=2015",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "before-year"
+              ],
+              "query": [
+                {
+                  "key": "year",
+                  "value": "2015"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get books aggregate1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ziad\",\r\n    \"email\": \"ziad@gmail.com\",\r\n    \"password\": \"ziad@123\"\r\n    // \"role\":\"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/books/aggregate1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "aggregate1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get books aggergate 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/books/aggregate2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "aggregate2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get books aggregate 3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/books/aggregate3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "books",
+                "aggregate3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
